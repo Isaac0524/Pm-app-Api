@@ -23,10 +23,10 @@ services:
     image: mysql:8.0
     container_name: ai-mysql
     environment:
+      MYSQL_DATABASE: pm-laravel
       MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: ai_services
-      MYSQL_USER: aiuser
-      MYSQL_PASSWORD: aipassword
+      MYSQL_USER: AI
+      MYSQL_PASSWORD: secret
     ports:
       - "3306:3306"
     volumes:
