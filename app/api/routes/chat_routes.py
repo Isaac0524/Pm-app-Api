@@ -31,7 +31,7 @@ def create_project_via_chat():
         logger.error(f"Error creating project via chat: {e}")
         return jsonify({"error": str(e)}), 500
 
-@chat_bp.route('/chat/add-task', methods=['POST'])
+@chat_bp.route('/chat/create-task', methods=['POST'])
 def add_task_via_chat():
     """Add a task via chat interface"""
     try:

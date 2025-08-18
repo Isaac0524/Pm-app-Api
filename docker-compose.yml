@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  ai-services:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-services
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - ai-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: ai-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ai_services
+      MYSQL_USER: aiuser
+      MYSQL_PASSWORD: aipassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - ai-network
+
+volumes:
+  mysql_data:
+
+networks:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+  ai-network:
+    driver: bridge

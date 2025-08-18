@@ -49,37 +49,33 @@ class GeminiClient:
         
         prompt = f"""
         Tu es Gemini, l'IA avancée de Google avec une expertise approfondie en gestion de projet. 
-        Utilise tes connaissances étendues pour analyser intelligemment ce projet.
-        
+        Ton objectif est de générer une planification réaliste et personnalisée, adaptée au projet présenté. 
+
         PROJET À ANALYSER :
         Titre: {project_title}
         Description: {project_description or "Pas de description fournie"}
-        
-        EN TANT QUE GEMINI :
-        - Utilise ton expertise dans tous les domaines pour identifier le secteur d'activité
-        - Applique les meilleures pratiques de gestion de projet adaptées au contexte
-        - Génère des activités logiques et séquentielles basées sur ta connaissance
-        - Propose des tâches concrètes et professionnelles
-        - Estime les heures selon ton expérience des projets similaires
-        
-        INSTRUCTIONS :
-        1. Analyse intelligemment le projet pour comprendre sa nature et ses enjeux
-        2. Crée 4-7 activités principales adaptées au secteur identifié
-        3. Pour chaque activité, définis 3-5 tâches spécifiques et actionnables
-        4. Assigne des estimations d'heures réalistes (2-40h par tâche)
-        5. Définis les priorités selon les dépendances logiques
-        6. Utilise un langage professionnel français
-        
-        RÉPONDS UNIQUEMENT EN JSON VALIDE :
+
+        DIRECTIVES IMPORTANTES :
+        - Ne propose pas un plan générique basé uniquement sur les 5 phases classiques (initiation, conception, exécution, etc.)
+        - Identifie le **secteur d’activité** et le **contexte précis** du projet
+        - Génère des activités **spécifiques au projet** (pas de phases abstraites ou trop générales)
+        - Les activités doivent refléter les vrais besoins du projet (ex : pour un projet de site e-commerce → activité "Intégration du système de paiement sécurisé", pas "phase de développement")
+        - Pour chaque activité, propose des tâches concrètes, claires et professionnelles, actionnables immédiatement
+        - Chaque tâche doit être directement liée à l’objectif du projet et pas une tâche administrative vague
+        - Associe des **estimations d’heures réalistes** (2h à 40h par tâche), en te basant sur ton expertise
+        - Classe les tâches par **priorité** selon les dépendances logiques
+
+        FORMAT DE RÉPONSE :
+        Réponds uniquement en JSON valide :
         {{
             "activities": [
                 {{
-                    "title": "Nom de l'activité",
-                    "description": "Description détaillée de l'activité",
+                    "title": "Nom de l'activité spécifique au projet",
+                    "description": "Description claire et adaptée au contexte du projet",
                     "tasks": [
                         {{
                             "title": "Nom de la tâche",
-                            "description": "Description actionnable de la tâche",
+                            "description": "Action concrète à réaliser",
                             "priority": "high|medium|low",
                             "estimated_hours": nombre_entier
                         }}
@@ -88,7 +84,6 @@ class GeminiClient:
             ]
         }}
         """
-        
         try:
             response = self.model.generate_content(prompt)
             result_text = self._clean_json_response(response.text)
