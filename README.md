@@ -36,9 +36,7 @@ L'API sera disponible sur `http://localhost:5000`
 ## Points d'API
 
 - `POST /api/projects/analyze` - Analyser un projet et générer des activités
-- `POST /api/chat` - Envoyer un message de chat pour créer/modifier des projets
-- `GET /api/projects` - Lister tous les projets
-- `GET /api/projects/<id>` - Obtenir les détails d'un projet spécifique
+- `POST /api/chat` - Envoyer un message de chat pour créer/lister des projets
 
 ## Architecture
 
