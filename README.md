@@ -1,54 +1,54 @@
-# PM AI Assistant Service
+# Service d'IA Assistant PM
 
-A Python Flask-based AI service that integrates with Laravel to provide intelligent project management assistance using Google Gemini.
+Un service API IA basé sur Python Flask qui s'intègre avec Laravel pour fournir une assistance intelligente en gestion de projet en utilisant Google Gemini.
 
-## Features
+## Fonctionnalités
 
-- **Project Analysis**: Automatically analyze projects and generate activities/tasks
-- **AI-Powered Generation**: Uses Google Gemini for intelligent project structure creation
-- **Chat Interface**: Create projects and tasks via natural language
-- **Memory System**: Remembers previous projects for context
-- **Laravel Integration**: Seamless API integration with existing Laravel PM system
+- **Analyse de projet** : Analyse automatique des projets et génération d'activités/tâches
+- **Génération alimentée par IA** : Utilise Google Gemini pour la création intelligente de structure de projet
+- **Interface de chat** : Créer des projets et des tâches via des commandes dans le chat 
+- **Intégration Laravel** : Intégration API transparente avec le système PM-APP Laravel existant
+
+## Installation
+
+1. Cloner le dépôt
+
+3. Installer les dépendances :
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Configurer les variables d'environnement dans `.env` :
+   ```
+   DATABASE_URL=mysql+pymysql://user:password@localhost:3306/laravel_db
+   GEMINI_API_KEY=votre_clé_api
+   FLASK_ENV=development
+   ```
+
+## Utilisation
+
+Démarrer le serveur Flask :
+```bash
+python app/main.py
+```
+
+L'API sera disponible sur `http://localhost:5000`
+
+## Points d'API
+
+- `POST /api/projects/analyze` - Analyser un projet et générer des activités
+- `POST /api/chat` - Envoyer un message de chat pour créer/modifier des projets
+- `GET /api/projects` - Lister tous les projets
+- `GET /api/projects/<id>` - Obtenir les détails d'un projet spécifique
+
+## Architecture
+
+- **app/main.py** : Point d'entrée de l'application Flask
+- **app/api/** : Routes et contrôleurs de l'API
+- **app/core/** : Configuration et clients principaux (base de données, LLM)
+- **app/models/** : Modèles de base de données
+- **app/services/** : Logique métier et services
 
 
+## Licence
 
-
-- **Project**
-I have completed Phase 1: Core Setup of the AI service using Flask and Google Gemini as requested. The service includes:
-- Flask app with API routes for project analysis and chat interface
-- Database connection to Laravel MySQL database
-- Google Gemini client integration for LLM calls
-- Basic project and chat routes for analysis, generation, and modification
-- Environment configuration and requirements file
-- README with setup instructions
-
-Next steps would be:
-- Implement Phase 2: AI engine enhancements, memory system, and advanced prompt engineering
-- Implement Laravel integration for API consumption and UI chat sidebar
-
-I will now present the result and instructions to the user.
-</thinking>
-
-<attempt_completion>
-<result>
-The AI service core setup using Flask and Google Gemini has been implemented successfully in the `ai-services` directory. This includes:
-
-- Flask API with routes for project analysis, activity/task generation, and chat interface
-- Google Gemini LLM client integration for AI-powered project management assistance
-- Database connection to Laravel MySQL database for project context and data persistence
-- Environment configuration and dependency management
-- Comprehensive README with setup and usage instructions
-
-You can now set up the Python environment, configure your Google Gemini API key, and run the AI service independently. The Laravel app can integrate with this service via the provided API endpoints to enable AI-driven project analysis and chat-based project/task creation.
-
-Next recommended steps:
-1. Set up the Python virtual environment and install dependencies (`pip install -r requirements.txt`)
-2. Configure `.env` with your database and Gemini API credentials
-3. Run the Flask app (`python app/main.py`)
-4. Integrate the AI service API with your Laravel app, including the chat sidebar UI for managers
-
-This completes Phase 1 of the AI integration. Further phases can focus on enhancing AI capabilities, memory, and UI integration.
-
-</result>
-<command>cd ai-services && python -m venv venv && venv\Scripts\activate && pip install -r requirements.txt && python app/main.py</command>
-</attempt_completion>
+Ce projet est sous licence .
